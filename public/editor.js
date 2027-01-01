@@ -20,41 +20,6 @@ async function busy(text, job) {
 $("imageFile").onchange = (e) => e.target.files[0] && busy("Uploading image…", async () => { $("image").value = await upload(e.target.files[0], "image"); });
 $("clearImage").onclick = () => { $("image").value = ""; $("imageFile").value = ""; };
 
-// Quill WYSIWYG
-const quill = new Quill("#quill", {
-  theme: "snow",
-  modules: {
-    toolbar: [
-      [{ header: [1, 2, 3, false] }],
-      ["bold", "italic", "underline", "blockquote"],
-      [{ list: "ordered" }, { list: "bullet" }],
-      ["link", "image"],
-      ["clean"]
-    ]
-  },
-  placeholder: "Write your article…"
-});
-const initial = $("body").value;
-if (initial) quill.root.innerHTML = initial.startsWith("<") ? initial : initial.replace(/\n/g, "<br>");
-
-// Custom image insert into the editor
-quill.getModule("toolbar").addHandler("image", () => {
-  const input = document.createElement("input");
-  input.type = "file";
-  input.accept = "image/*";
-  input.onchange = () => input.files[0] && busy("Uploading image…", async () => {
-    const url = await upload(input.files[0], "image");
-    const range = quill.getSelection(true);
-    quill.insertEmbed(range.index, "image", url);
-    quill.setSelection(range.index + 1);
-  });
-  input.click();
-});
-
-document.getElementById("editor").onsubmit = () => {
-  $("body").value = quill.root.innerHTML;
-};
-
 if ($("record")) {
   let rec;
   $("record").onclick = async () => {
@@ -81,6 +46,6 @@ if ($("record")) {
     const r = await fetch("/api/transcribe", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ audio: $("audio").value }) });
     const d = await r.json();
     if (!r.ok) throw new Error(d.error);
-    quill.root.innerHTML += "<p>" + d.text + "</p>";
+    $("body").value = ($("body").value + "\n\n" + d.text).trim();
   });
 }
