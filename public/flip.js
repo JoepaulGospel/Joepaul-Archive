@@ -1,10 +1,9 @@
-// Simple book-style page flip for the article
+// Page flip only on larger screens. On mobile we just scroll.
 const pagesEl = document.getElementById("pages");
-if (pagesEl) {
+if (pagesEl && window.innerWidth > 640) {
   const content = pagesEl.innerHTML;
-  // Rough split into pages by paragraphs / length
   const parts = content.split(/<\/p>|<br\s*\/?>/i).filter(Boolean);
-  const pageSize = 8; // roughly paragraphs per page
+  const pageSize = 8;
   const pages = [];
   for (let i = 0; i < parts.length; i += pageSize) {
     pages.push(parts.slice(i, i + pageSize).join("</p><p>") + (i + pageSize < parts.length ? "</p>" : ""));
@@ -14,11 +13,16 @@ if (pagesEl) {
   let current = 0;
   const render = () => {
     pagesEl.innerHTML = `<div class="page">${pages[current]}</div>`;
-    document.getElementById("page-num").textContent = `${current + 1} / ${pages.length}`;
-    document.getElementById("prev").disabled = current === 0;
-    document.getElementById("next").disabled = current === pages.length - 1;
+    const num = document.getElementById("page-num");
+    const prev = document.getElementById("prev");
+    const next = document.getElementById("next");
+    if (num) num.textContent = `${current + 1} / ${pages.length}`;
+    if (prev) prev.disabled = current === 0;
+    if (next) next.disabled = current === pages.length - 1;
   };
-  document.getElementById("prev").onclick = () => { if (current > 0) { current--; render(); } };
-  document.getElementById("next").onclick = () => { if (current < pages.length - 1) { current++; render(); } };
+  const prevBtn = document.getElementById("prev");
+  const nextBtn = document.getElementById("next");
+  if (prevBtn) prevBtn.onclick = () => { if (current > 0) { current--; render(); } };
+  if (nextBtn) nextBtn.onclick = () => { if (current < pages.length - 1) { current++; render(); } };
   render();
 }
