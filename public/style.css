@@ -10,3 +10,15 @@ input,textarea,select,button,.button{font:inherit;width:100%;padding:10px;margin
 button,.button{display:inline-block;width:auto;background:var(--fg);color:var(--bg);text-decoration:none;cursor:pointer}
 button:disabled{opacity:.5}.plain{background:transparent;color:var(--muted)}select option{background:var(--bg)}
 .row{display:flex;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}.row a:first-child{flex:1}.error{color:#c0392b}
+
+/* Quill */
+#quill{min-height:280px;margin:8px 0;border:1px solid var(--line);border-radius:8px;background:transparent}
+.ql-toolbar{border-radius:8px 8px 0 0}
+.ql-container{border-radius:0 0 8px 8px;font:18px/1.7 Georgia,serif}
+
+/* Book flip */
+.book .pages{min-height:320px;margin:20px 0;padding:20px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.flip-nav{display:flex;justify-content:space-between;align-items:center;margin:12px 0;gap:12px}
+.flip-nav button{width:auto}
+.share{margin:16px 0;display:flex;gap:12px;flex-wrap:wrap}
+.share a,.share button{margin:0}
